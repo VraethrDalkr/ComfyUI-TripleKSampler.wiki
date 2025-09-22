@@ -1,5 +1,3 @@
-# Model Switching Strategies
-
 Comprehensive guide to the 5 switching strategies available in the Advanced node, with examples and recommendations.
 
 ## Overview
