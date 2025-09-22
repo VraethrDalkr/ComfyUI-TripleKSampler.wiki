@@ -1,5 +1,3 @@
-# Advanced Features
-
 Comprehensive guide to advanced TripleKSampler features including edge cases, special modes, dry-run testing, and sophisticated workflows.
 
 ## Dry Run Mode (Advanced Node Only)
