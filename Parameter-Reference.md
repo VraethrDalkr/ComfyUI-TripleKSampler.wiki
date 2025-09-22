@@ -1,5 +1,3 @@
-# Parameter Reference
-
 Complete documentation for all TripleKSampler parameters, organized by category and node type.
 
 ## Core TripleKSampler Parameters
