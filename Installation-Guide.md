@@ -1,5 +1,3 @@
-# Installation Guide
-
 Complete instructions for installing and setting up ComfyUI-TripleKSampler.
 
 ## Prerequisites
