@@ -1,5 +1,3 @@
-# Development Guide
-
 Comprehensive guide for developers working on TripleKSampler, including code structure, testing procedures, and contribution guidelines.
 
 ## Project Architecture
