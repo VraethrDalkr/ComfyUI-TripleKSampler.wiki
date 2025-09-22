@@ -2,6 +2,8 @@
 
 Welcome to the comprehensive documentation for ComfyUI-TripleKSampler - professional triple-stage sampling nodes for Wan2.2 split models with Lightning LoRA integration.
 
+*📁 Wiki workspace now located in project root for better development workflow*
+
 ## Quick Navigation
 
 ### 🚀 Getting Started
