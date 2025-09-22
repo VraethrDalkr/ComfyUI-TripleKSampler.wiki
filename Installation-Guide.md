@@ -1,5 +1,3 @@
-# Installation Guide
-
 ## Prerequisites
 
 - ComfyUI installed and working

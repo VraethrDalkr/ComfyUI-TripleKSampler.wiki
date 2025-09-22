@@ -1,5 +1,3 @@
-# Configuration Guide
-
 The package uses a TOML-based configuration system that avoids git conflicts when updating. Configuration priority:
 
 1. **`config.toml`** (user's custom settings, gitignored)

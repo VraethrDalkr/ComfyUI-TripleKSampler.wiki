@@ -1,15 +1,9 @@
-# Parameter Reference
-
 Parameters unique to TripleKSampler compared to native KSampler:
 
 ## Core TripleKSampler Parameters
 
 **sigma_shift**
 - Applies ModelSamplingSD3 for sigma shift
-
-**base_steps** (Advanced node only)
-- Number of steps for Stage 1 (base high-noise model)
-- Use -1 for auto-calculation (see [Advanced Features](Advanced-Features))
 
 **base_quality_threshold** (Advanced node only)
 - Minimum total steps constraint for base_steps auto-calculation
@@ -18,15 +12,19 @@ Parameters unique to TripleKSampler compared to native KSampler:
 - Can override config.toml default (20) per-node for fine-tuning
 - Ensures sufficient base model sampling quality
 
+**base_steps** (Advanced node only)
+- Number of steps for Stage 1 (base high-noise model)
+- Use -1 for auto-calculation (see [Advanced Features](Advanced-Features))
+
 **lightning_start**
 - Starting step within the lightning schedule
 - Set to 0 to skip Stage 1 entirely
-- Default is 1 for standard three-stage workflow
+- Default is 1
 
 **lightning_steps**
-- Total steps for the lightning sampling process
+- Total steps for the lightning stages
 - Default is 8 in our nodes
-- Controls the resolution of the denoising schedule
+- Controls the resolution of the lightning denoising schedule
 
 **base_cfg**
 - CFG scale for Stage 1 only
@@ -63,7 +61,6 @@ These work the same as native KSampler:
 - **latent_image**: LATENT input
 - **sampler_name**: Sampling algorithm
 - **scheduler**: Noise schedule
-- **denoise**: Denoising strength (0.0-1.0)
 
 ## Parameter Guidelines
 

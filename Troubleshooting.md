@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Installation Issues
 
 ### Nodes don't appear after installation
@@ -33,13 +31,13 @@
 
 ### Poor quality results
 - Verify models are Wan2.2 split models with Lightning LoRA
-- Adjust `sigma_shift` parameter (try 3.0-7.0 range)
+- Adjust `sigma_shift` parameter (try 3.0-10.0 range)
 - Check CFG values (`base_cfg` and `lightning_cfg`)
 
 ### Memory errors
-- Reduce batch size or use smaller models
+- Reduce latent resolution or length
+- Use quantized models - see [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) for GGUF quantized Wan 2.2 models
 - Close other applications to free memory
-- Monitor VRAM usage
 
 ## Getting Help
 

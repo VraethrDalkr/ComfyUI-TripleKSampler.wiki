@@ -1,5 +1,3 @@
-# Advanced Features
-
 ## Dry Run Mode (Advanced Node Only)
 
 The Advanced node includes a **Run Dry Run** button for testing configurations:
@@ -31,7 +29,7 @@ When you set `base_steps=-1` (Advanced node only), the node automatically calcul
 - **Behavior**: Uses approximation to get as close as possible to optimal alignment
 - **Result**: Good alignment when exact alignment is mathematically impossible
 
-**Quality Threshold**: Uses `base_quality_threshold` from config to ensure sufficient base sampling resolution.
+**Quality Threshold**: Uses `base_quality_threshold` parameter (Advanced node) or config value (Simple node) to ensure sufficient base sampling resolution.
 
 ### Switch Step Auto-Calculation
 When you set `switch_step=-1` (Advanced node only), the node automatically calculates the switching point:
