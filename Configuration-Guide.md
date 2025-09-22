@@ -1,5 +1,3 @@
-# Configuration Guide
-
 Complete guide to TOML-based configuration system that powers TripleKSampler's intelligent defaults and customization options.
 
 ## Configuration Overview
