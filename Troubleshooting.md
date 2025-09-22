@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Comprehensive troubleshooting guide for common TripleKSampler issues, with solutions and preventive measures.
 
 ## Installation Issues
