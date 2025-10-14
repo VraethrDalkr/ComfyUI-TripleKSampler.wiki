@@ -72,6 +72,12 @@ For use with **TripleKSampler (Advanced)**:
 
 Connecting a selector to the wrong sampler type will result in validation errors.
 
+### Example Workflow
+
+See `example_workflows/hybrid_workflow.json` for a practical example of using Switch Strategy nodes in a hybrid T2V/I2V workflow with different strategies per branch.
+
+**Note**: The example workflow requires [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) custom nodes.
+
 ## Configuration
 
 T2V and I2V boundaries can be configured in config.toml. See [Configuration Guide](Configuration-Guide) for details.
