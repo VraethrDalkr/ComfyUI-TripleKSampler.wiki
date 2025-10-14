@@ -41,7 +41,7 @@ This provides a seamless workflow when building modular node chains with externa
 
 ## Using External Strategy Nodes
 
-Two utility nodes (found under `TripleKSampler/utilities`) provide external strategy control:
+Two utility nodes (found under `TripleKSampler/utilities`) provide external strategy control. These are useful when you need to control switch strategies externally, such as in hybrid T2V/I2V workflows where different branches require different strategies.
 
 ### Switch Strategy (Simple)
 

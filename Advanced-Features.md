@@ -25,14 +25,14 @@ When you set `base_steps=-1` (Advanced node only), the node automatically calcul
 - **Result**: Usually achieves stage alignment, efficient search algorithm
 
 **Fallback**
-- **When**: No perfect alignment can be found within search constraints (very rare)
+- **When**: No perfect alignment can be found within search constraints
 - **Behavior**: Uses approximation to get as close as possible to optimal alignment
 - **Result**: Good alignment when exact alignment is mathematically impossible
 
 **Quality Threshold**: Uses `base_quality_threshold` parameter (Advanced node) or config value (Simple node) to ensure sufficient base sampling resolution.
 
 ### Switch Step Auto-Calculation
-When you set `switch_step=-1` (Advanced node only), the node automatically calculates the switching point:
+When you select `switch_strategy="Manual switch step"` and set `switch_step=-1` (Advanced node only), the node automatically calculates the switching point:
 - Calculates 50% midpoint of lightning steps (rounded up)
 - Common switching point, but may require experimentation based on your scheduler
 - Provides balanced processing between lightning high and low models
@@ -53,7 +53,7 @@ The Advanced node supports several special sampling modes by configuring specifi
 - **Configuration**: Set `lightning_start` equal to the switch point
 - **Automatic**: Occurs when `lightning_start == switch_step`
 - **Behavior**: Base high-noise processing → direct jump to Lightning Low
-- **Use case**: Simplified two-stage workflow emphasizing noise transition
+- **Use case**: Base model for high noise (better prompt adherence/motion), Lightning LoRA for low noise refinement
 
 ### 3. Lightning Low Only Mode (Skip Stages 1 & 2)
 - **Configuration**:
