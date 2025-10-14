@@ -24,8 +24,8 @@
 ## Verification
 
 After restart, you should see:
-- `TripleKSampler (Wan2.2-Lightning)` - Simple node with smart defaults
-- `TripleKSampler Advanced (Wan2.2-Lightning)` - Advanced node with full control
+- `TripleKSampler (Simple)` - Simple node with smart defaults
+- `TripleKSampler (Advanced)` - Advanced node with full control
 
 ## Next Steps
 

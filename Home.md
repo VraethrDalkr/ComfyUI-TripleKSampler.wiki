@@ -31,12 +31,12 @@ The nodes clone and patch models with sigma shift for optimal sampling without m
 
 ## Node Types
 
-### TripleKSampler (Wan2.2-Lightning)
+### TripleKSampler (Simple)
 - **Streamlined Interface**: Essential parameters with smart defaults
 - **Auto-computed base_steps**: Uses quality threshold-based calculation
 - **Same Functionality**: Uses the same algorithm as the Advanced node
 
-### TripleKSampler Advanced (Wan2.2-Lightning)
+### TripleKSampler (Advanced)
 - **Full Parameter Control**: Every aspect configurable
 - **5 Switching Strategies**: Manual step, manual boundary, T2V boundary, I2V boundary, 50% midpoint
 - **Dynamic UI**: Parameters show/hide based on selected strategy

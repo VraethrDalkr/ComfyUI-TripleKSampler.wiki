@@ -19,7 +19,17 @@ Full control over sigma boundary value. Shows switch_boundary parameter for manu
 
 ## Dynamic UI
 
-Only relevant parameters are shown based on the selected strategy, keeping the interface clean and focused.
+The Advanced node automatically shows/hides relevant parameters based on the selected strategy, keeping the interface clean and focused.
+
+### Dynamic UI with External Connections
+
+When using the **Switch Strategy (Advanced)** utility node with the Advanced node, the dynamic UI automatically updates in real-time:
+
+- **Connection Detection**: When you connect a Switch Strategy node to the `switch_strategy` input, the UI immediately updates to show the relevant parameters
+- **Value Changes**: When you change the strategy in the connected node, the sampler node's UI updates automatically
+- **Disconnection**: When you disconnect the external node, the UI reverts to showing parameters based on the widget value
+
+This provides a seamless workflow when building modular node chains with external strategy control.
 
 ## Usage Guidelines
 
@@ -28,6 +38,39 @@ Only relevant parameters are shown based on the selected strategy, keeping the i
 - **T2V boundary**: Use with text-to-video models
 - **I2V boundary**: Use with image-to-video models
 - **Manual boundary** (Advanced only): For custom boundary values
+
+## Using External Strategy Nodes
+
+Two utility nodes (found under `TripleKSampler/utilities`) provide external strategy control:
+
+### Switch Strategy (Simple)
+
+For use with **TripleKSampler (Simple)**:
+- Outputs one of 3 strategies: "50% of steps", "T2V boundary", "I2V boundary"
+- Compatible only with the simple node's `switch_strategy` input
+- Provides modular strategy selection for simple workflows
+
+### Switch Strategy (Advanced)
+
+For use with **TripleKSampler (Advanced)**:
+- Outputs one of 5 strategies including "Manual switch step" and "Manual boundary"
+- Compatible only with the advanced node's `switch_strategy` input
+- Provides modular strategy selection with full control options
+- Triggers dynamic UI updates when connected
+
+### Usage Pattern
+
+1. Add the appropriate **Switch Strategy** node to your workflow (Simple or Advanced)
+2. Select your desired strategy from the dropdown
+3. Connect its output to the `switch_strategy` input of the matching TripleKSampler node
+4. For Advanced node: UI will automatically show/hide relevant parameters (switch_step, switch_boundary)
+
+### Important: Node Compatibility
+
+- **Switch Strategy (Simple)** → **TripleKSampler (Simple)** only
+- **Switch Strategy (Advanced)** → **TripleKSampler (Advanced)** only
+
+Connecting a selector to the wrong sampler type will result in validation errors.
 
 ## Configuration
 
