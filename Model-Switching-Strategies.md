@@ -78,6 +78,31 @@ See `example_workflows/hybrid_workflow.json` for a practical example of using Sw
 
 **Note**: The example workflow requires [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) custom nodes.
 
+## Using Third-Party ANY-Type Switch Nodes
+
+When using third-party switch nodes that output ANY type (like rgthree's "Any Switch") connected to the `switch_strategy` parameter, ComfyUI will display **all** optional parameters (`switch_step` and `switch_boundary`) regardless of the selected strategy.
+
+### Important Behavior Notes
+
+- **switch_step** is **only used** when `switch_strategy` is set to "Manual switch step"
+  - Ignored for all other strategies
+  - Will appear in the UI but has no effect unless "Manual switch step" is selected
+
+- **switch_boundary** is **only used** when `switch_strategy` is set to "Manual boundary"
+  - Ignored for all other strategies
+  - Will appear in the UI but has no effect unless "Manual boundary" is selected
+
+### Why This Happens
+
+ComfyUI's type system treats ANY-type connections as potentially any value, so it shows all optional parameters as a safety measure. This is normal behavior and does not affect functionality - the node will correctly ignore parameters that don't apply to the selected strategy.
+
+### Best Practice
+
+When using third-party switch nodes:
+1. Set the `switch_strategy` to your desired strategy
+2. Ignore the optional parameters (`switch_step`, `switch_boundary`) unless you're using their corresponding strategies
+3. The node will automatically use the correct switching logic based on the selected strategy
+
 ## Configuration
 
 T2V and I2V boundaries can be configured in config.toml. See [Configuration Guide](Configuration-Guide) for details.

@@ -44,20 +44,39 @@ Parameters unique to TripleKSampler compared to native KSampler:
 - Available strategies: "50% of steps", "T2V boundary", "I2V boundary", "Manual switch step", "Manual boundary"
 - See [Model Switching Strategies](Model-Switching-Strategies) for detailed explanations
 
-**switch_step** (Advanced node only)
-- Manual step number for switching (when using "Manual switch step")
-- Use -1 for auto-calculation (see [Advanced Features](Advanced-Features))
+**switch_step** (Advanced node only, optional)
+- Manual step number for switching between lightning high and low models
+- **Only used when switch_strategy is "Manual switch step"**
+- **Ignored for all other strategies**
+- Use -1 for auto-calculation at 50% of lightning steps
+- Note: When third-party switch nodes (e.g., rgthree "Any Switch") are connected to the switch_strategy parameter, this parameter will appear even when not in use
 
-**switch_boundary** (Advanced node only)
-- Sigma boundary value for switching (when using "Manual boundary")
+**switch_boundary** (Advanced node only, optional)
+- Sigma boundary value for switching between lightning high and low models
+- **Only used when switch_strategy is "Manual boundary"**
+- **Ignored for all other strategies** (T2V/I2V use preset values, step-based strategies don't use boundaries)
 - Defaults to 0.875
+- Note: When third-party switch nodes (e.g., rgthree "Any Switch") are connected to the switch_strategy parameter, this parameter will appear even when not in use
 - See [Configuration Guide](Configuration-Guide) for T2V/I2V boundary defaults
+
+## Sampler and Scheduler Parameters
+
+### Simple Node
+- **sampler_name**: Sampling algorithm used for all 3 stages
+- **scheduler**: Noise schedule used for all 3 stages
+
+### Advanced Node
+- **base_sampler**: Sampling algorithm for Stage 1 (base model)
+- **base_scheduler**: Noise schedule for Stage 1 (base model)
+- **lightning_sampler**: Sampling algorithm for Stage 2 & 3 (lightning models)
+- **lightning_scheduler**: Noise schedule for Stage 2 & 3 (lightning models)
+
+**Note**: Separate sampler/scheduler control allows different sampling strategies for base high-noise denoising vs Lightning acceleration stages.
 
 ## Standard KSampler Parameters
 
 These work the same as native KSampler:
-- **model** (3x): base_model, lightning_high_model, lightning_low_model
+- **model** (3x): base_high, lightning_high, lightning_low
 - **positive/negative**: CONDITIONING inputs
 - **latent_image**: LATENT input
-- **sampler_name**: Sampling algorithm
-- **scheduler**: Noise schedule
+- **seed**: Random seed for noise generation
