@@ -1,5 +1,7 @@
 Parameters unique to TripleKSampler compared to native KSampler:
 
+> **Note**: Parameters marked "Advanced node only" are available in both **TripleKSampler (Advanced)** and **TripleKSampler (Advanced Alt)**. The only difference is that Advanced Alt displays all parameters statically (always visible), while Advanced uses dynamic UI (parameters show/hide based on context).
+
 ## Core TripleKSampler Parameters
 
 **sigma_shift**

@@ -42,6 +42,12 @@ The nodes clone and patch models with sigma shift for optimal sampling without m
 - **Dynamic UI**: Parameters show/hide based on selected strategy
 - **Dry Run Button**: Test configurations without sampling
 
+### TripleKSampler (Advanced Alt)
+- **Full Parameter Control**: Same features as Advanced node
+- **5 Switching Strategies**: All switching strategies available
+- **Static UI**: All parameters always visible (no dynamic show/hide)
+- **Use When**: Dynamic UI causes flickering or resize issues
+
 ## Why TripleKSampler vs Multiple KSamplers?
 
 TripleKSampler separates step resolution from denoising percentage. The base model receives higher step resolution while Lightning stages use their native low steps schedule. This approach considers that base models were designed for longer step sequences, while Lightning LoRAs are optimized for fewer steps.

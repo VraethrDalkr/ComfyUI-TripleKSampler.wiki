@@ -12,6 +12,11 @@
 
 ## Runtime Issues
 
+### Node flickering or resizing during execution
+- **Solution**: Use **TripleKSampler (Advanced Alt)** instead of Advanced
+- The Advanced Alt node has identical functionality with static UI (all parameters always visible)
+- Static UI is immune to dynamic UI resize issues
+
 ### Parameter validation errors
 - Check parameter combinations (see [Advanced Features](Advanced-Features))
 - Ensure `lightning_start <= switch_step`
