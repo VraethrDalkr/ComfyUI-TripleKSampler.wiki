@@ -19,13 +19,34 @@
 
 3. **Restart ComfyUI**
 
-4. **Verify installation**: The nodes will appear under `TripleKSampler/sampling` category
+4. **Verify installation**: The nodes will appear under `TripleKSampler` category
+
+## Optional Dependencies
+
+### WanVideoWrapper Integration (TripleWVSampler nodes)
+
+To enable TripleWVSampler nodes for WanVideoWrapper workflows:
+
+1. **Install [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)** - Follow installation instructions at their repository
+
+2. **Restart ComfyUI**
+
+3. **Verify**: If WanVideoWrapper is properly installed, you'll see:
+   - Console message: `[TripleKSampler] ✓ WanVideo wrapper available - TripleWVSampler nodes registered`
+   - Additional nodes appear under `TripleKSampler/wanvideo` category
+
+**Note**: TripleWVSampler nodes automatically appear/disappear based on WanVideoWrapper availability. No manual configuration needed.
 
 ## Verification
 
 After restart, you should see:
 - `TripleKSampler (Simple)` - Simple node with smart defaults
 - `TripleKSampler (Advanced)` - Advanced node with full control
+- `TripleKSampler (Advanced Alt)` - Advanced node with static UI
+- `Switch Strategy (Simple)` and `Switch Strategy (Advanced)` - Strategy utility nodes
+
+If WanVideoWrapper is installed, you'll also see:
+- `TripleWVSampler (Simple)`, `TripleWVSampler (Advanced)`, `TripleWVSampler (Advanced Alt)`
 
 ## Next Steps
 

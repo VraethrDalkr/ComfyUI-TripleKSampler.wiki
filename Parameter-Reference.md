@@ -6,6 +6,8 @@ Parameters unique to TripleKSampler compared to native KSampler:
 
 **sigma_shift**
 - Applies ModelSamplingSD3 for sigma shift
+- Can be automatically refined when using refined strategy variants (see Switching Strategies below)
+- Refinement is a theoretical optimization that may not produce perceptible quality differences in most workflows
 
 **base_quality_threshold** (Advanced node only)
 - Minimum total steps constraint for base_steps auto-calculation
@@ -43,8 +45,16 @@ Parameters unique to TripleKSampler compared to native KSampler:
 
 **switch_strategy**
 - Controls transition point between Lightning high and low models
-- Available strategies: "50% of steps", "T2V boundary", "I2V boundary", "Manual switch step", "Manual boundary"
+- **Simple node**: 5 strategies (includes 2 refined variants)
+- **Advanced node**: 8 strategies (includes 3 refined variants)
 - See [Model Switching Strategies](Model-Switching-Strategies) for detailed explanations
+
+**Refined Strategy Variants** (v0.10.1+):
+- Strategies ending with "(refined)" automatically adjust sigma_shift for perfect boundary alignment
+- Examples: "T2V boundary (refined)", "I2V boundary (refined)", "Manual boundary (refined)"
+- **Note**: This is a theoretical optimization that may not produce perceptible quality differences in most workflows
+- Most useful with very few lightning steps (<10) where each step matters more
+- Dry-run toast notifications show refined shift value: `(σ-shift: 5.00→7.00)`
 
 **switch_step** (Advanced node only, optional)
 - Manual step number for switching between lightning high and low models
@@ -82,3 +92,9 @@ These work the same as native KSampler:
 - **positive/negative**: CONDITIONING inputs
 - **latent_image**: LATENT input
 - **seed**: Random seed for noise generation
+
+## TripleWVSampler-Specific Parameters
+
+TripleWVSampler nodes integrate with [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper) and expose WanVideoWrapper-specific parameters. See the [ComfyUI-WanVideoWrapper repository](https://github.com/kijai/ComfyUI-WanVideoWrapper) for documentation of these parameters.
+
+**Note**: All core TripleKSampler parameters (sigma_shift, switching strategies, base_quality_threshold, etc.) work identically in both TripleKSampler and TripleWVSampler nodes.

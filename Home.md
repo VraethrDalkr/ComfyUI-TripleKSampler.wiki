@@ -10,7 +10,7 @@ Triple-stage sampling nodes for ComfyUI, specifically designed for Wan2.2 split 
 
 ### 📖 Documentation
 - **[Parameter Reference](Parameter-Reference)** - Complete parameter guide
-- **[Model Switching Strategies](Model-Switching-Strategies)** - Five switching strategies explained
+- **[Model Switching Strategies](Model-Switching-Strategies)** - Switching strategies explained (5 for Simple, 8 for Advanced)
 
 ### 🔧 Advanced
 - **[Advanced Features](Advanced-Features)** - Edge cases and special modes
@@ -29,6 +29,8 @@ This package provides triple-stage sampling workflow that implements:
 
 The nodes clone and patch models with sigma shift for optimal sampling without mutating the original models.
 
+**Node Variants**: Available in both native KSampler and WanVideoWrapper integration versions. WanVideoWrapper nodes (TripleWVSampler) require [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper) installation.
+
 ## Node Types
 
 ### TripleKSampler (Simple)
@@ -38,14 +40,31 @@ The nodes clone and patch models with sigma shift for optimal sampling without m
 
 ### TripleKSampler (Advanced)
 - **Full Parameter Control**: Every aspect configurable
-- **5 Switching Strategies**: Manual step, manual boundary, T2V boundary, I2V boundary, 50% midpoint
+- **8 Switching Strategies**: Includes refined variants for perfect boundary alignment
 - **Dynamic UI**: Parameters show/hide based on selected strategy
 - **Dry Run Button**: Test configurations without sampling
 
 ### TripleKSampler (Advanced Alt)
 - **Full Parameter Control**: Same features as Advanced node
-- **5 Switching Strategies**: All switching strategies available
+- **8 Switching Strategies**: All switching strategies available
 - **Static UI**: All parameters always visible (no dynamic show/hide)
+- **Use When**: Dynamic UI causes flickering or resize issues
+
+### TripleWVSampler (Simple)
+- **WanVideoWrapper Integration**: For WanVideoWrapper workflows
+- **Streamlined Interface**: Essential parameters with smart defaults
+- **Same Core Features**: All TripleKSampler features with WanVideoWrapper compatibility
+
+### TripleWVSampler (Advanced)
+- **WanVideoWrapper Integration**: For WanVideoWrapper workflows
+- **Full Parameter Control**: Every aspect configurable
+- **8 Switching Strategies**: Includes refined variants
+- **Dynamic UI**: Parameters show/hide based on selected strategy
+
+### TripleWVSampler (Advanced Alt)
+- **WanVideoWrapper Integration**: For WanVideoWrapper workflows
+- **Full Parameter Control**: Same features as WVSampler Advanced
+- **Static UI**: All parameters always visible
 - **Use When**: Dynamic UI causes flickering or resize issues
 
 ## Why TripleKSampler vs Multiple KSamplers?

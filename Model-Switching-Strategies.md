@@ -1,4 +1,4 @@
-The Advanced node offers 5 switching strategies with dynamic UI that shows only relevant parameters:
+The Advanced node offers 8 switching strategies (including 3 refined variants) with dynamic UI that shows only relevant parameters. The Simple node offers 5 strategies (including 2 refined variants).
 
 ## Available Strategies
 
@@ -16,6 +16,35 @@ Configured for image-to-video models, automatically uses boundary value from con
 
 ### 5. "Manual boundary" (Advanced Node Only)
 Full control over sigma boundary value. Shows switch_boundary parameter for manual configuration.
+
+### 6. "T2V boundary (refined)" (Auto-Boundary with Refinement)
+Similar to "T2V boundary" but automatically refines sigma_shift to match the target boundary value perfectly. This is a theoretical optimization that may not produce perceptible quality differences in most workflows. Most useful with very few lightning steps (<10).
+
+### 7. "I2V boundary (refined)" (Auto-Boundary with Refinement)
+Similar to "I2V boundary" but automatically refines sigma_shift to match the target boundary value perfectly. This is a theoretical optimization that may not produce perceptible quality differences in most workflows. Most useful with very few lightning steps (<10).
+
+### 8. "Manual boundary (refined)" (Advanced Node Only, with Refinement)
+Similar to "Manual boundary" but automatically refines sigma_shift to match the target boundary value perfectly. Shows switch_boundary parameter for manual configuration. This is a theoretical optimization that may not produce perceptible quality differences in most workflows. Most useful with very few lightning steps (<10).
+
+## Sigma Shift Refinement
+
+Refined strategy variants (v0.10.1+) automatically adjust the sigma_shift parameter to match the target SNR boundary value perfectly.
+
+**Inspiration**: This feature is inspired by [ComfyUI-WanMoEScheduler](https://github.com/cmeka/ComfyUI-WanMoEScheduler).
+
+**How it works:**
+- Automatically finds optimal sigma_shift for perfect boundary alignment
+- Matches the target SNR boundary value precisely
+
+**When to use:**
+- **Theoretical optimization** - may not produce perceptible quality differences in most workflows
+- Most beneficial with very few lightning steps (<10) where each step matters more
+- Typical misalignments of 4-5% are often within normal sampling variance
+
+**Feedback:**
+- Dry-run mode shows refinement in toast notification: `(σ-shift: 5.00→7.00)`
+- Console logs show detailed refinement information
+- Works identically in both TripleKSampler and TripleWVSampler nodes
 
 ## Dynamic UI
 
@@ -46,14 +75,14 @@ Two utility nodes (found under `TripleKSampler/utilities`) provide external stra
 ### Switch Strategy (Simple)
 
 For use with **TripleKSampler (Simple)**:
-- Outputs one of 3 strategies: "50% of steps", "T2V boundary", "I2V boundary"
+- Outputs one of 5 strategies: "50% of steps", "T2V boundary", "I2V boundary", "T2V boundary (refined)", "I2V boundary (refined)"
 - Compatible only with the simple node's `switch_strategy` input
 - Provides modular strategy selection for simple workflows
 
 ### Switch Strategy (Advanced)
 
 For use with **TripleKSampler (Advanced)**:
-- Outputs one of 5 strategies including "Manual switch step" and "Manual boundary"
+- Outputs one of 8 strategies including "Manual switch step", "Manual boundary", and 3 refined variants
 - Compatible only with the advanced node's `switch_strategy` input
 - Provides modular strategy selection with full control options
 - Triggers dynamic UI updates when connected

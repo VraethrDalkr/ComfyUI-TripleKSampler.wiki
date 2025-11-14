@@ -32,6 +32,20 @@
 - Check `lightning_start` and switching strategy settings
 - Review console logs for specific issues
 
+## WanVideoWrapper-Related Issues
+
+### TripleWVSampler nodes not appearing
+- **Solution**: Install [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)
+- TripleWVSampler nodes require WanVideoWrapper installation
+- Nodes automatically appear/disappear based on WanVideoWrapper availability
+- Restart ComfyUI after installing WanVideoWrapper
+
+### WanVideoWrapper import errors
+- Check ComfyUI console for specific error messages
+- Verify WanVideoWrapper is properly installed in `custom_nodes/` directory
+- Ensure WanVideoWrapper dependencies are installed
+- See [WanVideoWrapper installation guide](https://github.com/kijai/ComfyUI-WanVideoWrapper)
+
 ## Model Issues
 
 ### Poor quality results
