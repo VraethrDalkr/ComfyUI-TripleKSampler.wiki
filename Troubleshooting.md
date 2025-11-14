@@ -46,6 +46,25 @@
 - Ensure WanVideoWrapper dependencies are installed
 - See [WanVideoWrapper installation guide](https://github.com/kijai/ComfyUI-WanVideoWrapper)
 
+### TripleWVSampler feature compatibility issues
+
+**IMPORTANT**: ComfyUI-WanVideoWrapper is explicitly a work-in-progress project (perpetually) that receives frequent updates and integrates new features regularly.
+
+**Known Limitations**:
+- TripleWVSampler nodes cannot be comprehensively tested with all WanVideoWrapper features
+- Some advanced features may not behave correctly with cascaded sampling
+- Some features may conflict with Lightning LoRA workflows
+- Some features may require specific denoising schedules incompatible with triple-stage sampling
+- TripleWVSampler may break with WanVideoWrapper updates that change the sampler interface
+
+**Before reporting TripleWVSampler issues**:
+1. Test with the original **WanVideoSampler** node first (not TripleWVSampler)
+2. If the issue occurs with WanVideoSampler, report it to [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper/issues)
+3. If the issue only occurs with TripleWVSampler, then report it here with:
+   - Clear description of the feature being used
+   - Confirmation that WanVideoSampler works correctly
+   - Console output showing the error
+
 ## Model Issues
 
 ### Poor quality results

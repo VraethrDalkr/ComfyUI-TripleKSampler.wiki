@@ -31,6 +31,8 @@ The nodes clone and patch models with sigma shift for optimal sampling without m
 
 **Node Variants**: Available in both native KSampler and WanVideoWrapper integration versions. WanVideoWrapper nodes (TripleWVSampler) require [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper) installation.
 
+> **⚠️ WanVideoWrapper Limitations**: ComfyUI-WanVideoWrapper is a work-in-progress project that receives frequent updates. TripleWVSampler nodes cannot be comprehensively tested with all WanVideoWrapper features. Some advanced features may not behave correctly with cascaded sampling, may conflict with Lightning LoRA workflows, or may require specific denoising schedules incompatible with triple-stage sampling. Before reporting issues with TripleWVSampler nodes, always test with the original WanVideoSampler node first to confirm the issue is specific to TripleWVSampler. See [Troubleshooting](Troubleshooting) for details.
+
 ## Node Types
 
 ### TripleKSampler (Simple)
